@@ -5,6 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Descomprimir el proyecto
+        run: |
+          unzip -o "mapa3d*.zip" -d proyecto
+          test -d proyecto/src/main/java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,7 +17,9 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - run: gradle build --stacktrace
+        working-directory: proyecto
       - uses: actions/upload-artifact@v4
         with:
           name: mapa3d-jar
-          path: build/libs/*.jar
+          path: proyecto/build/libs/*.jar
+          
