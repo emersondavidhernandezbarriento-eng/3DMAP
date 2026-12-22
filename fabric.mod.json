@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mapa3d",
+  "version": "${version}",
+  "name": "Mapa 3D",
+  "description": "Mapa 3D interactivo con teletransporte y menú propio.",
+  "authors": ["Tú"],
+  "license": "MIT",
+  "icon": "assets/mapa3d/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.mapa3d.Mapa3DMod"],
+    "client": ["com.example.mapa3d.Mapa3DClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
